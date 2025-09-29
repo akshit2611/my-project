@@ -120,18 +120,18 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-900 py-8">
+    <div className="min-h-screen bg-teal-400 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-purple-400">Registered Users Dashboard</h1>
-              <p className="text-purple-300 mt-2">Manage and view all registered users</p>
+              <h1 className="text-3xl font-bold text-purple-700">Registered Users Dashboard</h1>
+              <p className="text-purple-600 mt-2">Manage and view all registered users</p>
             </div>
             <Link
               to="/"
-              className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors"
+              className="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors"
             >
               Back to Home
             </Link>
@@ -140,7 +140,7 @@ const AdminDashboard = () => {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-zinc-800 rounded-lg shadow p-6">
+          <div className="bg-teal-900 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg">
                 <span className="text-2xl text-white">👥</span>
@@ -152,7 +152,7 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <div className="bg-zinc-800 rounded-lg shadow p-6">
+          <div className="bg-teal-900 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg">
                 <span className="text-2xl text-white">📅</span>
@@ -168,7 +168,7 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <div className="bg-zinc-800 rounded-lg shadow p-6">
+          <div className="bg-teal-900 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg">
                 <span className="text-2xl text-white">🕐</span>
@@ -186,7 +186,7 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <div className="bg-zinc-800 rounded-lg shadow p-6">
+          <div className="bg-teal-900 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-gradient-to-r from-red-500 to-yellow-500 rounded-lg">
                 <span className="text-2xl text-white">📊</span>
@@ -200,7 +200,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Actions Bar */}
-        <div className="bg-zinc-800 rounded-lg shadow mb-6 p-4">
+        <div className="bg-cyan-800 rounded-lg shadow mb-6 p-4">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <div className="flex-1 max-w-md">
               <input
@@ -208,13 +208,13 @@ const AdminDashboard = () => {
                 placeholder="Search users by name or email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-4 py-2 border border-purple-500 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-zinc-900 text-white placeholder-purple-400"
+                className="w-full px-4 py-2 border border-purple-500 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-zinc-300 text-white placeholder-purple-400"
               />
             </div>
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={addSampleUsers}
-                className="bg-gradient-to-r from-zinc-700 to-purple-700 text-white px-4 py-2 rounded-lg hover:from-purple-800 hover:to-zinc-800 transition-colors"
+                className="bg-gradient-to-r from-purple-700 to-blue-700 text-white px-4 py-2 rounded-lg hover:from-purple-800 hover:to-zinc-800 transition-colors"
               >
                 Add Sample Users
               </button>
@@ -237,7 +237,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Users Table */}
-        <div className="bg-zinc-800 rounded-lg shadow overflow-hidden">
+        <div className="bg-zinc-600 rounded-lg shadow overflow-hidden">
           {filteredUsers.length === 0 ? (
             <div className="text-center py-12">
               <span className="text-6xl text-purple-500">📭</span>
@@ -278,7 +278,7 @@ const AdminDashboard = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-zinc-900 divide-y divide-purple-800">
+                <tbody className="bg-zinc-700 divide-y divide-purple-800">
                   {filteredUsers.map((user, index) => (
                     <tr key={user.id} className={index % 2 === 0 ? 'bg-zinc-900' : 'bg-zinc-800'}>
                       <td className="px-6 py-4 whitespace-nowrap">

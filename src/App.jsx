@@ -7,6 +7,14 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Welcome from './pages/Welcome'
+import About from './pages/About'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
+import Blog from './pages/Blog'
+import Profile from './pages/Profile'
+import CorporateTours from './pages/CorporateTours';
+import MysteryTours from './pages/MysteryTours';
+import ExperientialTours from './pages/ExperientialTours';
 
 // Admin Access Component
 const AdminAccess = ({ isAuthenticated, children }) => {
@@ -68,63 +76,29 @@ function App() {
   return (
     <Router>
       <div className="min-h-screen bg-white flex flex-col">
-        {isAuthenticated && <Header 
+        <Header 
           isAuthenticated={isAuthenticated} 
           currentUser={currentUser} 
           onLogout={handleLogout} 
-        />}
+        />
         
         <main className="flex-grow">
           <Routes>
-            <Route 
-              path="/" 
-              element={
-                isAuthenticated ? 
-                <Home /> : 
-                <Navigate to="/login" replace />
-              } 
-            />
-            <Route 
-              path="/login" 
-              element={
-                isAuthenticated ? 
-                <Navigate to="/" replace /> : 
-                <Login onLogin={handleLogin} />
-              } 
-            />
-            <Route 
-              path="/register" 
-              element={
-                isAuthenticated ? 
-                <Navigate to="/" replace /> : 
-                <Register onLogin={handleLogin} />
-              } 
-            />
-            <Route 
-              path="/welcome" 
-              element={
-                isAuthenticated ? 
-                <Welcome currentUser={currentUser} /> : 
-                <Navigate to="/login" replace />
-              } 
-            />
-            <Route 
-              path="/admin" 
-              element={
-                <AdminAccess isAuthenticated={isAuthenticated}>
-                  <AdminDashboard />
-                </AdminAccess>
-              } 
-            />
+            <Route path="/corporate-tours" element={<CorporateTours />} />
+            <Route path="/mystery-tours" element={<MysteryTours />} />
+            <Route path="/experiential-tours" element={<ExperientialTours />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/login" element={<Login onLogin={handleLogin} />} />
+            <Route path="/register" element={<Register onLogin={handleLogin} />} />
+            <Route path="/welcome" element={<Welcome currentUser={currentUser} />} />
+            <Route path="/admin" element={<AdminAccess isAuthenticated={isAuthenticated}><AdminDashboard /></AdminAccess>} />
             {/* Catch all route for admin access via hash */}
-            <Route 
-              path="*" 
-              element={
-                <AdminAccess isAuthenticated={isAuthenticated}>
-                  <AdminDashboard />
-                </AdminAccess>
-              } 
-            />
+            <Route path="*" element={<AdminAccess isAuthenticated={isAuthenticated}><AdminDashboard /></AdminAccess>} />
           </Routes>
         </main>
 
