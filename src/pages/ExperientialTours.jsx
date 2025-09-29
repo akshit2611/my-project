@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const experientialTours = [
   {
@@ -9,7 +10,7 @@ const experientialTours = [
     country: 'India',
     price: 13000,
     description: 'Experience Rajasthan’s vibrant culture, food, and traditions.',
-    image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80'
+    image: 'https://heritagerajasthantourism.com/images/package1.jpg'
   },
   {
     id: 2,
@@ -19,7 +20,7 @@ const experientialTours = [
     country: 'India',
     price: 14000,
     description: 'Taste the best of Goan cuisine with local chefs and food walks.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0t8CTEFhDFBHag6sqKiwTklIt2q_6RnUSCw&s'
   },
   {
     id: 3,
@@ -29,7 +30,7 @@ const experientialTours = [
     country: 'India',
     price: 15000,
     description: 'Immerse in Kerala’s natural beauty with guided treks and eco-stays.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
+    image: 'https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0a/04/bc/96.jpg'
   },
   {
     id: 4,
@@ -39,7 +40,7 @@ const experientialTours = [
     country: 'India',
     price: 12000,
     description: 'Walk through Delhi’s heritage sites and learn from local historians.',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyAtd91Ybs4ygzQLnMwOSo0DBh2xO4rsmQDw&s'
   },
   {
     id: 5,
@@ -49,13 +50,12 @@ const experientialTours = [
     country: 'France',
     price: 35000,
     description: 'Art and wine tour in Paris with museum visits and tastings.',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4dtuN8ePpLTKmFvKw1U5xKHKRxGTuwuQjjQ&s'
   },
   {
     id: 6,
     title: 'Tokyo Food Experience',
     city: 'Tokyo',
-    state: '-',
     country: 'Japan',
     price: 37000,
     description: 'Taste Tokyo’s best food with local guides and cooking classes.',
@@ -75,21 +75,19 @@ const experientialTours = [
     id: 8,
     title: 'Dubai Desert Life',
     city: 'Dubai',
-    state: '-',
     country: 'UAE',
     price: 36000,
     description: 'Experience Dubai’s desert life with local Bedouins.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
+    image: 'https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/12/33/07/26.jpg'
   },
   {
     id: 9,
     title: 'London Theatre & Food',
     city: 'London',
-    state: '-',
     country: 'UK',
     price: 39000,
     description: 'London’s best theatre shows and food tours.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
+    image: 'https://d3dqioy2sca31t.cloudfront.net/Projects/cms/production/000/014/456/slideshow/4c5b71b9fc5d53e64e19dd1bf2b8210c/london-tour-tower-bridge-dusk-2015.jpg'
   },
   {
     id: 10,
@@ -99,57 +97,52 @@ const experientialTours = [
     country: 'USA',
     price: 41000,
     description: 'Jazz clubs and food experiences in New York.',
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80'
+    image: 'https://d3r8gwkgo0io6y.cloudfront.net/upload/U2/statue-of-liberty-2.jpg'
   },
   {
     id: 11,
     title: 'Rome History & Cuisine',
     city: 'Rome',
-    state: '-',
     country: 'Italy',
     price: 38000,
     description: 'Rome’s history and cuisine with local experts.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
+    image: 'https://d3dqioy2sca31t.cloudfront.net/Projects/cms/production/000/023/736/slideshow/57e04b71f317274083f7af6ee1d77c34/london-tour-big-ben-westminster-sunset.jpg'
   },
   {
     id: 12,
     title: 'Bangkok Street Food',
     city: 'Bangkok',
-    state: '-',
     country: 'Thailand',
     price: 32000,
     description: 'Bangkok’s best street food and night markets.',
-    image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu9aaVI8leEbbAFukelTmVHYsNeQvSrnVNMg&s'
   },
   {
     id: 13,
     title: 'Berlin Art & History',
     city: 'Berlin',
-    state: '-',
     country: 'Germany',
     price: 35000,
     description: 'Berlin’s art galleries and history tours.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
+    image: 'https://a.travel-assets.com/findyours-php/viewfinder/images/res70/99000/99831-Berlin.jpg'
   },
   {
     id: 14,
     title: 'Zurich Nature & Food',
     city: 'Zurich',
-    state: '-',
     country: 'Switzerland',
     price: 33000,
     description: 'Nature walks and food experiences in Zurich.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
+    image: 'https://www.rayburntours.com/wp-content/uploads/2019/06/Berlin-blog-banner.jpg'
   },
   {
     id: 15,
     title: 'Cape Town Wine & Safari',
     city: 'Cape Town',
-    state: '-',
     country: 'South Africa',
     price: 35000,
     description: 'Wine tasting and safari adventure in Cape Town.',
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcrjVePLh9s55HL3gm9bsq3qOmHC5NSLdeXg&s'
   },
   {
     id: 16,
@@ -175,7 +168,6 @@ const experientialTours = [
     id: 18,
     title: 'Hong Kong Food Walk',
     city: 'Hong Kong',
-    state: '-',
     country: 'China',
     price: 36000,
     description: 'Food walk and local experiences in Hong Kong.',
@@ -189,17 +181,16 @@ const experientialTours = [
     country: 'Singapore',
     price: 35000,
     description: 'Nature walks and food tours in Singapore.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjCo1tN8YoM_RPAlZJ3ZL0hUJNfd9SuYm5Ww&s'
   },
   {
     id: 20,
     title: 'Dubai Culture & Cuisine',
     city: 'Dubai',
-    state: '-',
     country: 'UAE',
     price: 34000,
     description: 'Dubai’s culture and cuisine with local experts.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
+    image: 'https://gtholidays-in-files.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/11/04180714/usa-tour-package-from-india.jpg'
   }
 ];
 
@@ -222,6 +213,7 @@ const ExperientialTours = () => {
     setDays(1);
     setRequirements('');
   };
+  const navigate = useNavigate();
 
   const handleCloseModal = () => {
     setShowModal(false);
@@ -245,6 +237,10 @@ const ExperientialTours = () => {
             </div>
           </div>
         ))}
+      </div>
+      <div className="flex flex-col md:flex-row gap-4 justify-center mt-8">
+        <button onClick={() => navigate('/corporate-tours')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition-all duration-300">Go to Corporate Tours</button>
+        <button onClick={() => navigate('/mystery-tours')} className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition-all duration-300">Go to Mystery Tours</button>
       </div>
       {showModal && selectedTour && (
           <div className="fixed inset-0 bg-zinc-600 bg-opacity-80 flex items-center justify-center z-50" style={{overflowY: 'auto'}} onClick={handleCloseModal}>

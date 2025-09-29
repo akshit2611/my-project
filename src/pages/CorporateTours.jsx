@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const corporateTours = [
   {
@@ -9,17 +10,16 @@ const corporateTours = [
     country: 'India',
     price: 12000,
     description: 'Luxury corporate retreat in Mumbai with team-building activities and 5-star stay.',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80'
+    image: 'https://www.holidaymonk.com/wp-content/uploads/2022/04/Gateway-Of-India-MUMBAI.jpg'
   },
   {
     id: 2,
     title: 'Delhi Business Summit',
     city: 'Delhi',
-    state: 'Delhi',
     country: 'India',
     price: 15000,
     description: 'Business summit and networking event in Delhi for corporate teams.',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80'
+    image: 'https://s7ap1.scene7.com/is/image/incredibleindia/red-fort-delhi1-attr-hero?qlt=82&ts=1742170492880'
   },
   {
     id: 3,
@@ -29,48 +29,41 @@ const corporateTours = [
     country: 'India',
     price: 18000,
     description: 'Tech offsite in Bangalore with workshops and innovation sessions.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
+    image: 'https://media.istockphoto.com/id/177867966/photo/bagmane-tech-park.jpg?s=612x612&w=0&k=20&c=qkU-nQvvgv-Q7OkPu6_RovBnUZbrVT6kgfvRyUDpHfM='
   },
   {
     id: 4,
     title: 'Goa Incentive Trip',
     city: 'Goa',
-    state: 'Goa',
     country: 'India',
     price: 20000,
     description: 'Reward your team with a fun-filled incentive trip to Goa.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkK_AA3g9-6LRst4qGYE7dXXInT_me_s-O4Q&s'
   },
   {
     id: 5,
     title: 'Singapore Corporate Experience',
     city: 'Singapore',
-    state: '-',
     country: 'Singapore',
     price: 35000,
     description: 'International corporate experience in Singapore with city tours and business networking.',
-    image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy4aCqvNJn5peusMwv9wMWeuVW6VcMo69C3w&s'  },
   {
     id: 6,
     title: 'Dubai Leadership Summit',
     city: 'Dubai',
-    state: '-',
     country: 'UAE',
     price: 40000,
     description: 'Leadership summit in Dubai with luxury stay and desert safari.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://thrillarkdev.imgix.net/attractions/ED00015/abd0f149ccd2246ccc84189455f51a08.jpg?auto=true,format&fit=min&crop=faces&w=720&h=1120'  },
   {
     id: 7,
     title: 'London Business Tour',
     city: 'London',
-    state: '-',
     country: 'UK',
     price: 50000,
     description: 'Business tour in London with company visits and sightseeing.',
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://res.klook.com/images/fl_lossy.progressive,q_65/c_fill,w_1200,h_630/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/djsv57cgackwxjkftpjg/Half%20Day%20Dubai%20City%20Tour.jpg'  },
   {
     id: 8,
     title: 'New York Corporate Week',
@@ -79,18 +72,15 @@ const corporateTours = [
     country: 'USA',
     price: 60000,
     description: 'Corporate week in New York with networking and Broadway shows.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://img.freepik.com/free-photo/statue-liberty-liberty-island-new-york_268835-780.jpg?semt=ais_hybrid&w=740&q=80'  },
   {
     id: 9,
     title: 'Paris Executive Retreat',
     city: 'Paris',
-    state: '-',
     country: 'France',
     price: 55000,
     description: 'Executive retreat in Paris with luxury stay and city tours.',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyWZ4-tloAycQuX_C72GgOOgEMVUzybB89ig&s'  },
   {
     id: 10,
     title: 'Sydney Team Building',
@@ -99,28 +89,23 @@ const corporateTours = [
     country: 'Australia',
     price: 48000,
     description: 'Team building activities and beach fun in Sydney.',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://www.shutterstock.com/image-photo/sydney-new-south-wales-australia-600nw-2493933949.jpg'  },
   {
     id: 11,
     title: 'Tokyo Innovation Tour',
     city: 'Tokyo',
-    state: '-',
     country: 'Japan',
     price: 52000,
     description: 'Innovation tour in Tokyo with tech company visits.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTySoxJzCg_OzclyRgcnj7lfRakB6M3EFqwgOZ4UrWw8zvSqnUZdyvHgAgWIEf9s1WXZmw&usqp=CAU'  },
   {
     id: 12,
     title: 'Cape Town Corporate Adventure',
     city: 'Cape Town',
-    state: '-',
     country: 'South Africa',
     price: 47000,
     description: 'Corporate adventure in Cape Town with safaris and team activities.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1gPDXktHc396Atr2qUm5LdwCv0BXhUTuVuA&s'  },
   {
     id: 13,
     title: 'Toronto Business Retreat',
@@ -129,38 +114,31 @@ const corporateTours = [
     country: 'Canada',
     price: 49000,
     description: 'Business retreat in Toronto with city tours and workshops.',
-    image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://imgcld.yatra.com/ytimages/image/upload/v1473843341/Toronto_Overview.jpg'  },
   {
     id: 14,
     title: 'Bangkok Corporate Escape',
     city: 'Bangkok',
-    state: '-',
     country: 'Thailand',
     price: 42000,
     description: 'Corporate escape in Bangkok with cultural experiences.',
-    image: 'https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f9?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://pattayacitytourcoltd.com/uploads/SightSeenImage/bangkok-city-tour-5314.jpg'  },
   {
     id: 15,
     title: 'Berlin Business Experience',
     city: 'Berlin',
-    state: '-',
     country: 'Germany',
     price: 51000,
     description: 'Business experience in Berlin with company visits and sightseeing.',
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://mediaim.expedia.com/localexpert/4834627/5dd9a3e8-b3c7-4d05-a8a9-dca5132f1d73.jpg?impolicy=resizecrop&rw=1005&rh=565'  },
   {
     id: 16,
     title: 'Dubai Expo Corporate Tour',
     city: 'Dubai',
-    state: '-',
     country: 'UAE',
     price: 43000,
     description: 'Corporate tour during Dubai Expo with exclusive access.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/3b/e8/e3/dubai-burj-elarab-tour.jpg?w=1200&h=-1&s=1'  },
   {
     id: 17,
     title: 'San Francisco Tech Retreat',
@@ -169,38 +147,31 @@ const corporateTours = [
     country: 'USA',
     price: 57000,
     description: 'Tech retreat in San Francisco with Silicon Valley visits.',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp_AWiTBDg7Gb6iGWkiWtACEIp4wdanKlJOA&s'  },
   {
     id: 18,
     title: 'Zurich Corporate Summit',
     city: 'Zurich',
-    state: '-',
     country: 'Switzerland',
     price: 53000,
     description: 'Corporate summit in Zurich with luxury stay.',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://img.traveltriangle.com/apac/attachments/pictures/888641/original/zurich_night.jpg'  },
   {
     id: 19,
     title: 'Rome Executive Tour',
     city: 'Rome',
-    state: '-',
     country: 'Italy',
     price: 56000,
     description: 'Executive tour in Rome with cultural experiences.',
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80'
-  },
+image: 'https://media.istockphoto.com/id/1335772719/photo/3d-render-od-working-office-room.jpg?s=612x612&w=0&k=20&c=97jTDcmomkZrtS6l__jDBwfdQk0l6q5RRljKedW3ws0='  },
   {
     id: 20,
     title: 'Hong Kong Business Adventure',
     city: 'Hong Kong',
-    state: '-',
     country: 'China',
     price: 54000,
     description: 'Business adventure in Hong Kong with city tours and networking.',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=600&q=80'
-  }
+image: 'https://ik.imgkit.net/3vlqs5axxjf/external/http://images.ntmllc.com/v4/destination/Hong-Kong/Hong-Kong-city/112086_SCN_HongKong_iStock466733790_Z8C705.jpg?tr=w-1200%2Cfo-auto'  }
 ];
 
 const CorporateTours = () => {
@@ -222,6 +193,7 @@ const CorporateTours = () => {
     setDays(1);
     setRequirements('');
   };
+  const navigate = useNavigate();
 
   const handleCloseModal = () => {
     setShowModal(false);
@@ -245,6 +217,10 @@ const CorporateTours = () => {
             </div>
           </div>
         ))}
+      </div>
+      <div className="flex flex-col md:flex-row gap-4 justify-center mt-8">
+        <button onClick={() => navigate('/mystery-tours')} className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition-all duration-300">Go to Mystery Tours</button>
+        <button onClick={() => navigate('/experiential-tours')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition-all duration-300">Go to Experiential Tours</button>
       </div>
       {showModal && selectedTour && (
   <div className="fixed inset-0 bg-zinc-600 bg-opacity-80 flex items-center justify-center z-50" style={{overflowY: 'auto'}} onClick={handleCloseModal}>

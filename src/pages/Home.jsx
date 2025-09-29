@@ -302,13 +302,13 @@ const Home = () => {
       </section>
 
       {/* Featured Tours Section */}
-  <section ref={sectionRef} className="py-20 bg-slate-300 overflow-hidden">
+  <section  ref={sectionRef} className="py-20 bg-slate-300 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className={`text-center mb-16 transition-all duration-1000 transform ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
           }`}>
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+            <h2 id="#tours" className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
               Featured Tours
             </h2>
             <p className="text-xl text-red-500 max-w-4xl mx-auto font-bold">

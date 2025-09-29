@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom'
 
 const Footer = () => {
   const quickLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '#about' },
-    { name: 'Stories', path: '#stories' },
-    { name: 'Contact Us', path: '#contact' },
-    { name: 'FAQ', path: '#faq' }
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+  { name: 'Blog', path: '#stories' },
+  { name: 'Contact Us', path: '/contact' },
+  { name: 'FAQ', path: '#faq' }
   ]
 
   const companyLinks = [
     { name: 'Booking', path: '#booking' },
-    { name: 'Private/Custom Tours', path: '#private' },
-    { name: 'Tours', path: '#tours' },
+    { name: 'Private/Custom Tours', path: '/#tours' },
+    { name: 'Tours', path: '/#tours' },
     { name: 'Membership', path: '#membership' },
     { name: 'Gallery', path: '#gallery' }
   ]

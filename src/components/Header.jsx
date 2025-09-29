@@ -14,13 +14,13 @@ const Header = ({ isAuthenticated, currentUser, onLogout }) => {
             <div className="flex items-center space-x-4 lg:space-x-6 text-xs lg:text-sm">
               {/* Phone */}
               <a href="tel:+917082647997"className="flex items-center space-x-2 hover:text-amber-400 transition-colors duration-200">
-                <span className="text-xl">📞</span>
+                <span className="text-xs sm:text-xl">📞</span>
                 <span className="hidden sm:inline font-bold text-purple-900">7082647997</span>
               </a>
               
               {/* Email */}
               <a href="mailto:akshit.26112002@gmail.com" className="flex items-center space-x-2 hover:text-amber-400 transition-colors duration-200">
-                <span className="text-xl">✉️</span>
+                <span className="text-xs sm:text-xl">✉️</span>
                 <span className="hidden sm:inline font-bold text-purple-900">akshit.26112002@gmail.com</span>
               </a>
             </div>
@@ -28,15 +28,16 @@ const Header = ({ isAuthenticated, currentUser, onLogout }) => {
             {/* Right Side - Logo, Admin, Login, QR */}
             <div className="flex items-center space-x-3 lg:space-x-4">
               {/* Logo */}
-              <Link to="/" className="text-xl lg:text-xl font-bold text-purple-800 hover:text-red-800 transition-colors">
+              <Link to="/" className="text-xs lg:text-xl font-bold text-purple-800 hover:text-red-800 transition-colors">
                 Hitesh Sharma
               </Link>
               
               {/* Admin Dashboard Link - Only show when logged in */}
               {isAuthenticated && (
-                <Link to="/admin" className="text-xs lg:text-sm bg-amber-300 text-blue-800 hover:bg-cyan-300 px-2 lg:px-3 py-1 rounded transition-colors font-medium border border-blue-300"
+                <Link to="/admin" className="text-xs lg:text-sm bg-amber-300 text-blue-800 hover:bg-cyan-300 p-1 lg:px-3 py-1 rounded transition-colors font-medium border border-blue-300"
                   title="View Registered Users">
-                 Admin Panel
+                  <span className="block lg:hidden md:hidden">Admin</span>
+                  <span className="hidden md:inline lg:inline">Admin Panel</span>
                 </Link>
               )}
               
@@ -73,7 +74,7 @@ const Header = ({ isAuthenticated, currentUser, onLogout }) => {
           <div className="flex justify-center items-center h-12">
             <div className="flex items-center space-x-8">
               <Link to="/" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">Home</Link>
-               <Link to="/Tours" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">Tours</Link>
+               <Link to="#tours" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">Tours</Link>
               <Link to="/about" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">About Us</Link>
               <Link to="/services" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">Services</Link>
               <Link to="/blog" className="text-amber-300 font-bold bg-cyan-600 rounded hover:text-cyan-300 px-3 py-2 text-sm transition-colors">Blog</Link>
